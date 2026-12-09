@@ -482,3 +482,8 @@ body {
     max-width: 100%;
   }
 }
+
+/* images and videos with a white background: multiply makes white take the page colour */
+.blend-white {
+  mix-blend-mode: multiply;
+}
