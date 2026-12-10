@@ -211,7 +211,13 @@
         if (el) sections.push({ id: id, el: el, link: link });
       });
       window.addEventListener('scroll', function () {
-        var scrollPos = window.scrollY + 120;
+        // A section becomes the current one when its top passes a line 120 px below the top of the window.
+        // Over the last 300 px of scrolling the line moves down to the bottom of the window, so that the
+        // sections at the end of the page (BibTeX), which can never scroll up to 120 px, still get their turn, in order.
+        var line = 120;
+        var rest = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
+        if (rest < 300) line += (window.innerHeight - line) * (1 - Math.max(rest, 0) / 300);
+        var scrollPos = window.scrollY + line;
         var current = sections[0];
         for (var i = 0; i < sections.length; i++) {
           if (sections[i].el.offsetTop <= scrollPos) {
